@@ -1,0 +1,80 @@
+# Local environment
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+**/.env
+**/.env.*
+**/*.env
+!**/.env.example
+!**/*.env.example
+.venv/
+venv/
+env/
+ENV/
+**/.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# IDE and local agent metadata
+.idea/
+.vscode/
+.DS_Store
+.agents/
+.codex/
+docs/superpowers/
+
+# Runtime data
+data/
+gateway/data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Generated audio and media
+*.wav
+*.aac
+*.mp3
+*.ogg
+*.flac
+*.m4a
+*.opus
+*.webm
+
+# Model checkpoints and large ML artifacts
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.gguf
+*.npz
+*.npy
+checkpoints/
+models/
+pretrained_models/
+
+# Local deployment/config files
+gateway/configs/voices.yaml
+!gateway/configs/voices.example.yaml
+
+# Logs and temporary outputs
+*.log
+logs/
+output.txt
+test_gateway.*
+tmp/
+temp/

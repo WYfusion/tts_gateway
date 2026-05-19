@@ -1,0 +1,529 @@
+# 统一模型注册表。
+# 手机端看到 voice_id/reference_id；speaker 元数据只在服务端配置里维护。
+
+settings:
+  default_text_split_method: cut5
+  default_media_type: aac
+  request_timeout_sec: 300
+
+cold_pools:
+  gsv_cold_pool_0:
+    adapter: gptsovits
+    endpoint: http://127.0.0.1:9890
+    current_voice_id: null
+
+voices:
+  gpt_sovits_s2proplus_20speaker:
+    name: GPT-SoVITS S2ProPlus 20 Speakers
+    description: GPT-SoVITS S2ProPlus 20 说话人微调模型示例
+    backend: gptsovits
+    mode: hot
+    endpoint: http://127.0.0.1:9881
+    languages: [zh]
+    supports_user_reference: true
+    supports_aux_reference: true
+    supports_streaming: true
+    default_speaker_id: Paimon
+    default_reference_id: paimon
+    # hot 模型可不填权重。cold 模型建议填。
+    gpt_weights: null
+    sovits_weights: null
+    speakers:
+      Paimon:
+        name: Paimon
+        default_reference_id: paimon
+      Nahida:
+        name: Nahida
+        default_reference_id: nahida
+      Yae_Miko:
+        name: Yae Miko
+        default_reference_id: yae_miko
+      Zhongli:
+        name: Zhongli
+        default_reference_id: zhongli
+      Arataki_Itto:
+        name: Arataki Itto
+        default_reference_id: arataki_itto
+      Alhaitham:
+        name: Alhaitham
+        default_reference_id: alhaitham
+      Ningguang:
+        name: Ningguang
+        default_reference_id: ningguang
+      Noelle:
+        name: Noelle
+        default_reference_id: noelle
+      Thoma:
+        name: Thoma
+        default_reference_id: thoma
+      Shikanoin_Heizou:
+        name: Shikanoin Heizou
+        default_reference_id: shikanoin_heizou
+      Tighnari:
+        name: Tighnari
+        default_reference_id: tighnari
+      Kamisato_Ayaka:
+        name: Kamisato Ayaka
+        default_reference_id: kamisato_ayaka
+      Yelan:
+        name: Yelan
+        default_reference_id: yelan
+      Beidou:
+        name: Beidou
+        default_reference_id: beidou
+      Diona:
+        name: Diona
+        default_reference_id: diona
+      Sayu:
+        name: Sayu
+        default_reference_id: sayu
+      Yoimiya:
+        name: Yoimiya
+        default_reference_id: yoimiya
+      Kaedehara_Kazuha:
+        name: Kaedehara Kazuha
+        default_reference_id: kaedehara_kazuha
+      Nilou:
+        name: Nilou
+        default_reference_id: nilou
+      Venti:
+        name: Venti
+        default_reference_id: venti
+    references:
+      paimon:
+        type: preset
+        name: Paimon
+        speaker_id: Paimon
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Paimon/Paimon_006383.wav
+        prompt_text: 好多清心！还有琉璃百合！还有好多不认识的花花草草，真奇怪呀。
+        prompt_lang: zh
+      nahida:
+        type: preset
+        name: Nahida
+        speaker_id: Nahida
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Nahida/Nahida_000945.wav
+        prompt_text: 就算对象是散兵，如果是有合理条件的交易，我想，应该没问题。
+        prompt_lang: zh
+      yae_miko:
+        type: preset
+        name: Yae Miko
+        speaker_id: Yae_Miko
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Yae_Miko/Yae_Miko_000220.wav
+        prompt_text: 嗯，事实是这样的，「巴尔」与「巴尔泽布」其实是一对双生魔神。
+        prompt_lang: zh
+      zhongli:
+        type: preset
+        name: Zhongli
+        speaker_id: Zhongli
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Zhongli/Zhongli_000163.wav
+        prompt_text: 那些事，自会有玉京台的大人物考虑。想替他们分忧，也只是徒增烦恼。
+        prompt_lang: zh
+      arataki_itto:
+        type: preset
+        name: Arataki Itto
+        speaker_id: Arataki_Itto
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Arataki_Itto/Arataki_Itto_000832.wav
+        prompt_text: 阿忍，这是我们荒泷派全员，在「九十九物」凑钱给你买的送别礼物。
+        prompt_lang: zh
+      alhaitham:
+        type: preset
+        name: Alhaitham
+        speaker_id: Alhaitham
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Alhaitham/Alhaitham_000186.wav
+        prompt_text: 而调动这些被情绪驱使的人，无异于让烈马狂奔…堪称轻而易举。
+        prompt_lang: zh
+      ningguang:
+        type: preset
+        name: Ningguang
+        speaker_id: Ningguang
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Ningguang/Ningguang_000170.wav
+        prompt_text: 我请你们来，自然是把你们当成朋友。朋友来玩，当然是开心第一。
+        prompt_lang: zh
+      noelle:
+        type: preset
+        name: Noelle
+        speaker_id: Noelle
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Noelle/Noelle_000325.wav
+        prompt_text: 欸，胸口痛吗？…我会扶着您，请您靠着我的手臂缓缓地平躺下来。
+        prompt_lang: zh
+      thoma:
+        type: preset
+        name: Thoma
+        speaker_id: Thoma
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Thoma/Thoma_000523.wav
+        prompt_text: 不过想想也是，这段时间对人来说很长，但对这里的景色来说也不过刹那。
+        prompt_lang: zh
+      shikanoin_heizou:
+        type: preset
+        name: Shikanoin Heizou
+        speaker_id: Shikanoin_Heizou
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Shikanoin_Heizou/Shikanoin_Heizou_000345.wav
+        prompt_text: 那些鬼兜虫全部加起来，有我这一只厉害吗？请看看这张画片吧。
+        prompt_lang: zh
+      tighnari:
+        type: preset
+        name: Tighnari
+        speaker_id: Tighnari
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Tighnari/Tighnari_000314.wav
+        prompt_text: 这种天气可真少见！哎，你冷吗？冷的话可以把手埋进我的尾巴毛里。
+        prompt_lang: zh
+      kamisato_ayaka:
+        type: preset
+        name: Kamisato Ayaka
+        speaker_id: Kamisato_Ayaka
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Kamisato_Ayaka/Kamisato_Ayaka_000127.wav
+        prompt_text: 在作为神明的将军大人眼里，众生也许只是一个个「生命」而已…
+        prompt_lang: zh
+      yelan:
+        type: preset
+        name: Yelan
+        speaker_id: Yelan
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Yelan/Yelan_000289.wav
+        prompt_text: 其中乾玮是富商出身，明博在璃月总务司任职，知易正在求学游历。
+        prompt_lang: zh
+      beidou:
+        type: preset
+        name: Beidou
+        speaker_id: Beidou
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Beidou/Beidou_000339.wav
+        prompt_text: 但它可能太累了，或者是饿到极点了，一停就倒了下去，然后再没起来过。
+        prompt_lang: zh
+      diona:
+        type: preset
+        name: Diona
+        speaker_id: Diona
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Diona/Diona_000485.wav
+        prompt_text: 哎，真希望那些酒馆的大人们晚上也能像你一样老老实实在家休息。
+        prompt_lang: zh
+      sayu:
+        type: preset
+        name: Sayu
+        speaker_id: Sayu
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Sayu/Sayu_000161.wav
+        prompt_text: 忍术对你的冒险也是会起作用的，你学习忍术的时候，我会好好指导你。
+        prompt_lang: zh
+      yoimiya:
+        type: preset
+        name: Yoimiya
+        speaker_id: Yoimiya
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Yoimiya/Yoimiya_000013.wav
+        prompt_text: 上面画着好漂亮的图案呢。看上去像是烟花？总之很有庆典的感觉！
+        prompt_lang: zh
+      kaedehara_kazuha:
+        type: preset
+        name: Kaedehara Kazuha
+        speaker_id: Kaedehara_Kazuha
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Kaedehara_Kazuha/Kaedehara_Kazuha_000257.wav
+        prompt_text: 我明白，或许这也是我性格中的弱点，我天生容易被强烈的愿望感召。
+        prompt_lang: zh
+      nilou:
+        type: preset
+        name: Nilou
+        speaker_id: Nilou
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Nilou/Nilou_000212.wav
+        prompt_text: （但是，这样真的好吗？对阿娜耶来说，这可能太过残酷。）
+        prompt_lang: zh
+      venti:
+        type: preset
+        name: Venti
+        speaker_id: Venti
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/clean/wavs/Venti/Venti_000515.wav
+        prompt_text: 能不能和你的大姐头说说，我只是长得矮，其实早就到能喝酒的年纪了。
+        prompt_lang: zh
+
+  gsv_cold_example:
+    name: 冷门 GPT-SoVITS 示例
+    description: 需要时热切换到 cold pool
+    backend: gptsovits
+    mode: cold
+    cold_pool: gsv_cold_pool_0
+    languages: [zh]
+    supports_user_reference: true
+    supports_aux_reference: true
+    default_speaker_id: neutral
+    default_reference_id: gsv_cold_default
+    gpt_weights: /srv/gpt-sovits/models/cold_voice/gpt.ckpt
+    sovits_weights: /srv/gpt-sovits/models/cold_voice/sovits.pth
+    speakers:
+      neutral:
+        name: 默认
+        default_reference_id: gsv_cold_default
+    references:
+      gsv_cold_default:
+        type: preset
+        name: 默认参考
+        speaker_id: neutral
+        audio_path: /srv/gpt-sovits/references/cold_voice/default.wav
+        prompt_text: 这是一段参考音频文本。
+        prompt_lang: zh
+
+  cosyvoice_http_example:
+    name: CosyVoice HTTP 示例
+    description: 通过 HTTP 适配 CosyVoice/CosyVoice2 服务
+    backend: cosyvoice_http
+    mode: hot
+    endpoint: http://127.0.0.1:9901
+    api_token: null
+    languages: [zh, en, ja, ko]
+    supports_user_reference: true
+    supports_aux_reference: false
+    default_speaker_id: zero_shot
+    default_reference_id: cosy_default
+    speakers:
+      zero_shot:
+        name: 零样本克隆
+        default_reference_id: cosy_default
+    references:
+      cosy_default:
+        type: preset
+        name: 默认参考
+        audio_path: /srv/cosyvoice/references/default.wav
+        prompt_text: 希望你以后能够做得比我还好哟
+        prompt_lang: zh
+
+  qwen3tts_local_example:
+    name: Qwen3-TTS 本地示例
+    description: 预留给 qwen-tts 本地 Python SDK 或本地 HTTP 服务
+    backend: qwen3tts_local
+    mode: hot
+    endpoint: http://127.0.0.1:9902
+    languages: [zh, en, ja, ko, de, fr, ru, pt, es, it]
+    supports_user_reference: true
+    supports_voice_design: true
+    supports_streaming: true
+    supports_zero_shot: true
+    supports_cross_lingual: false
+    supports_instruction_control: false
+    default_speaker_id: design
+    default_reference_id: qwen_design_default
+    speakers:
+      design:
+        name: 文字描述音色
+        default_reference_id: qwen_design_default
+    references:
+      qwen_design_default:
+        type: virtual
+        name: 默认音色描述
+        voice_prompt: 温柔、清晰、年轻的中文女声，语速自然，情绪友好
+        prompt_lang: zh
+
+  cosyvoice3_genshin_20speaker:
+    enabled: false
+    name: Fun-CosyVoice3 20 Speakers
+    description: 基于 Fun-CosyVoice3-0.5B 的 20 说话人微调模型，支持普通克隆、跨语种克隆与指令控制
+    backend: cosyvoice3_local
+    mode: hot
+    endpoint: http://127.0.0.1:9903
+    languages: [zh, en, ja, ko]
+    supports_user_reference: true
+    supports_aux_reference: false
+    supports_streaming: false
+    supports_voice_design: false
+    supports_zero_shot: true
+    supports_cross_lingual: true
+    supports_instruction_control: true
+    default_speaker_id: Paimon
+    default_reference_id: paimon
+    prompt_text_prefix: You are a helpful assistant.<|endofprompt|>
+    speakers:
+      Alhaitham:
+        name: Alhaitham
+        default_reference_id: alhaitham
+      Arataki_Itto:
+        name: Arataki Itto
+        default_reference_id: arataki_itto
+      Beidou:
+        name: Beidou
+        default_reference_id: beidou
+      Diona:
+        name: Diona
+        default_reference_id: diona
+      Kaedehara_Kazuha:
+        name: Kaedehara Kazuha
+        default_reference_id: kaedehara_kazuha
+      Kamisato_Ayaka:
+        name: Kamisato Ayaka
+        default_reference_id: kamisato_ayaka
+      Nahida:
+        name: Nahida
+        default_reference_id: nahida
+      Nilou:
+        name: Nilou
+        default_reference_id: nilou
+      Ningguang:
+        name: Ningguang
+        default_reference_id: ningguang
+      Noelle:
+        name: Noelle
+        default_reference_id: noelle
+      Paimon:
+        name: Paimon
+        default_reference_id: paimon
+      Sayu:
+        name: Sayu
+        default_reference_id: sayu
+      Shikanoin_Heizou:
+        name: Shikanoin Heizou
+        default_reference_id: shikanoin_heizou
+      Thoma:
+        name: Thoma
+        default_reference_id: thoma
+      Tighnari:
+        name: Tighnari
+        default_reference_id: tighnari
+      Venti:
+        name: Venti
+        default_reference_id: venti
+      Yae_Miko:
+        name: Yae Miko
+        default_reference_id: yae_miko
+      Yelan:
+        name: Yelan
+        default_reference_id: yelan
+      Yoimiya:
+        name: Yoimiya
+        default_reference_id: yoimiya
+      Zhongli:
+        name: Zhongli
+        default_reference_id: zhongli
+    references:
+      alhaitham:
+        type: preset
+        name: Alhaitham
+        speaker_id: Alhaitham
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Alhaitham/wavs/Alhaitham_dev_000000.wav
+        prompt_text: 负责人事工作的家伙推选我接替阿扎尔直接出任大贤者，并协助小吉祥草王治理教令院，但我拒绝了。
+        prompt_lang: zh
+      arataki_itto:
+        type: preset
+        name: Arataki Itto
+        speaker_id: Arataki_Itto
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Arataki_Itto/wavs/Arataki_Itto_dev_000000.wav
+        prompt_text: 和我一起逃出来的，除了他们，还有「荒泷派」的弟兄们。如果不带上他们，他们也会被天领奉行找麻烦。
+        prompt_lang: zh
+      beidou:
+        type: preset
+        name: Beidou
+        speaker_id: Beidou
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Beidou/wavs/Beidou_dev_000000.wav
+        prompt_text: 要知道，远航的最初几天或许还算新鲜，但日子一久…
+        prompt_lang: zh
+      diona:
+        type: preset
+        name: Diona
+        speaker_id: Diona
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Diona/wavs/Diona_dev_000000.wav
+        prompt_text: 这里的蝴蝶没我经常去的那片花田多。
+        prompt_lang: zh
+      kaedehara_kazuha:
+        type: preset
+        name: Kaedehara Kazuha
+        speaker_id: Kaedehara_Kazuha
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Kaedehara_Kazuha/wavs/Kaedehara_Kazuha_dev_000000.wav
+        prompt_text: 以你的天资，我只需稍加提示，你一定能想到破解之法。
+        prompt_lang: zh
+      kamisato_ayaka:
+        type: preset
+        name: Kamisato Ayaka
+        speaker_id: Kamisato_Ayaka
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Kamisato_Ayaka/wavs/Kamisato_Ayaka_dev_000000.wav
+        prompt_text: 与我对局时，你难道分心了吗？
+        prompt_lang: zh
+      nahida:
+        type: preset
+        name: Nahida
+        speaker_id: Nahida
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Nahida/wavs/Nahida_dev_000000.wav
+        prompt_text: …别这么看着我，我…很不适应被这样盯着看。
+        prompt_lang: zh
+      nilou:
+        type: preset
+        name: Nilou
+        speaker_id: Nilou
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Nilou/wavs/Nilou_dev_000000.wav
+        prompt_text: 可是，迪娜泽黛，你一直那么期待这次的花神之舞，我知道这次花神诞祭对你很重要，我不想你留下遗憾…
+        prompt_lang: zh
+      ningguang:
+        type: preset
+        name: Ningguang
+        speaker_id: Ningguang
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Ningguang/wavs/Ningguang_dev_000000.wav
+        prompt_text: 欺骗了小孩子，现在就应该跟我去好好地和她道歉。
+        prompt_lang: zh
+      noelle:
+        type: preset
+        name: Noelle
+        speaker_id: Noelle
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Noelle/wavs/Noelle_dev_000000.wav
+        prompt_text: 只是我之前，已经失败了好多次…也不知道这次，还能不能顺利…
+        prompt_lang: zh
+      paimon:
+        type: preset
+        name: Paimon
+        speaker_id: Paimon
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Paimon/wavs/Paimon_dev_000000.wav
+        prompt_text: 你在看什么，给我也看看！
+        prompt_lang: zh
+      sayu:
+        type: preset
+        name: Sayu
+        speaker_id: Sayu
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Sayu/wavs/Sayu_dev_000000.wav
+        prompt_text: 太好了，能溜得更快了，这下子肯定不会被抓住了。
+        prompt_lang: zh
+      shikanoin_heizou:
+        type: preset
+        name: Shikanoin Heizou
+        speaker_id: Shikanoin_Heizou
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Shikanoin_Heizou/wavs/Shikanoin_Heizou_dev_000000.wav
+        prompt_text: 泡温泉的时候，灵感也会像蒸汽一样「呼——」地往上升。
+        prompt_lang: zh
+      thoma:
+        type: preset
+        name: Thoma
+        speaker_id: Thoma
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Thoma/wavs/Thoma_dev_000000.wav
+        prompt_text: 我跟之间没有利益牵扯，本来想带散散心，没想到卷到了新的麻烦里面。
+        prompt_lang: zh
+      tighnari:
+        type: preset
+        name: Tighnari
+        speaker_id: Tighnari
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Tighnari/wavs/Tighnari_dev_000000.wav
+        prompt_text: 我的祖先，曾经与来自沙漠的「巴螺迦修那」一同生活、相互救助。我们的血脉，也是基于这种「共生」关系而诞生的。
+        prompt_lang: zh
+      venti:
+        type: preset
+        name: Venti
+        speaker_id: Venti
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Venti/wavs/Venti_dev_000000.wav
+        prompt_text: 今天我们充分尊重自由意志，你们说说喜欢怎样巧取？
+        prompt_lang: zh
+      yae_miko:
+        type: preset
+        name: Yae Miko
+        speaker_id: Yae_Miko
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Yae_Miko/wavs/Yae_Miko_dev_000000.wav
+        prompt_text: 至于你的踪迹，我会尽我所能利用一切资源去调查的，包括从绫人那里借用一些终末番的手下。
+        prompt_lang: zh
+      yelan:
+        type: preset
+        name: Yelan
+        speaker_id: Yelan
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Yelan/wavs/Yelan_dev_000000.wav
+        prompt_text: 呵呵…那就赶快开始第一轮吧。
+        prompt_lang: zh
+      yoimiya:
+        type: preset
+        name: Yoimiya
+        speaker_id: Yoimiya
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Yoimiya/wavs/Yoimiya_dev_000000.wav
+        prompt_text: 你们是旅行者对吧，来稻妻之前，你们都去了哪些地方？
+        prompt_lang: zh
+      zhongli:
+        type: preset
+        name: Zhongli
+        speaker_id: Zhongli
+        audio_path: /home/rtx5090/data/wy/LLM/data/genshin_tts/exports/cosyvoice3_tts/top20/speakers/Zhongli/wavs/Zhongli_dev_000000.wav
+        prompt_text: 看她的模样，恐怕还会继续动摇一阵…不过，即使不能马上解脱，只是认清现实，也还不错。
+        prompt_lang: zh

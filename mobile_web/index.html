@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTS Mobile Demo</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="manifest" href="./manifest.json" />
+</head>
+<body>
+  <div class="app-background">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="app-shell">
+    <header class="surface hero-panel">
+      <div class="eyebrow">Cupertino Voice Studio</div>
+      <h1>多模型 TTS</h1>
+      <p class="hero-copy">把合成主流程和参考音频工作台拆开，让当前模型、当前参考音频和上传素材始终清晰可见。</p>
+      <div class="hero-pills">
+        <span id="currentVoiceBadge" class="glass-pill">模型未加载</span>
+        <span id="currentReferenceBadge" class="glass-pill">参考音频未选择</span>
+      </div>
+    </header>
+
+    <section id="pageSynth" class="page is-active" data-page="synth">
+      <article class="surface section-card section-card-compact synth-workspace-card">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Synthesis Flow</p>
+            <h2>当前配置与合成</h2>
+          </div>
+          <button id="toggleSettings" class="secondary compact">连接设置</button>
+        </div>
+
+        <div class="summary-strip summary-strip-compact">
+          <div class="summary-chip">
+            <span class="summary-title">当前模型</span>
+            <span id="selectedVoiceSummary" class="summary-value">未加载</span>
+          </div>
+          <div class="summary-chip">
+            <span class="summary-title">当前参考音频</span>
+            <span id="selectedReferenceSummary" class="summary-value">未选择</span>
+          </div>
+        </div>
+
+        <div class="field-grid field-grid-dense">
+          <label class="field">
+            <span class="field-label">模型 voice_id</span>
+            <select id="voiceSelect"></select>
+          </label>
+          <div class="field">
+            <div class="field-inline-label">
+              <span class="field-label">参考音频 reference_id</span>
+              <button id="reloadRefs" class="secondary compact" type="button">刷新</button>
+            </div>
+            <select id="referenceSelect"></select>
+          </div>
+        </div>
+        <div id="voiceMeta" class="inline-meta compact-meta"></div>
+        <p id="referenceNote" class="helper-text helper-text-tight">真正参与合成的是这里当前选中的 reference_id。</p>
+
+        <div class="field-grid compact-grid field-grid-dense">
+          <label id="textLangField" class="field">
+            <span class="field-label">文本语言</span>
+            <select id="textLang">
+              <option value="zh">中文 zh</option>
+              <option value="en">英文 en</option>
+              <option value="ja">日文 ja</option>
+              <option value="ko">韩文 ko</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">格式</span>
+            <select id="audioFormat">
+              <option value="aac">aac</option>
+              <option value="wav">wav</option>
+              <option value="ogg">ogg</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">语速</span>
+            <input id="speed" type="number" min="0.5" max="2" step="0.1" value="1.0" />
+          </label>
+        </div>
+        <section id="advancedModePanel" class="subsection advanced-panel" hidden>
+          <div class="subsection-head">
+            <div>
+              <p class="section-label">Advanced</p>
+              <h3>高级合成模式</h3>
+            </div>
+            <span id="activeModeBadge" class="glass-pill soft compact-pill">普通克隆</span>
+          </div>
+          <div class="field-grid field-grid-dense">
+            <label class="field">
+              <span class="field-label">合成模式</span>
+              <select id="synthesisMode"></select>
+            </label>
+          </div>
+          <section id="modeZeroShotView" class="mode-view" hidden>
+            <p class="helper-text helper-text-tight">普通克隆只使用当前 reference_id 的音色与参考文本，不需要额外控制项。</p>
+          </section>
+          <section id="modeCrossLingualView" class="mode-view" hidden>
+            <p class="helper-text helper-text-tight">跨语种模式不会自动翻译文本。请直接输入目标语种文本，并在下面选择目标语种。</p>
+            <label class="field">
+              <span class="field-label">目标语种</span>
+              <select id="targetTextLang">
+                <option value="zh">中文 zh</option>
+                <option value="en">英文 en</option>
+                <option value="ja">日文 ja</option>
+                <option value="ko">韩文 ko</option>
+              </select>
+            </label>
+          </section>
+          <section id="modeInstructionView" class="mode-view" hidden>
+            <p class="helper-text helper-text-tight">指令控制会保持当前 reference_id 的音色身份，只改变说话方式。</p>
+            <label class="field">
+              <span class="field-label">说话指令</span>
+              <textarea id="instructionText" rows="3" placeholder="例如：沉稳、清晰、像正式解说一样说这段话。"></textarea>
+            </label>
+          </section>
+        </section>
+        <label class="field">
+          <span id="ttsTextLabel" class="field-label">要合成的文本</span>
+          <textarea id="ttsText" rows="7" placeholder="输入要合成的文本"></textarea>
+        </label>
+
+        <div class="action-row action-row-tight">
+          <button id="synthBtn" class="primary hero-action">合成并播放</button>
+        </div>
+        <p id="status" class="status-line"></p>
+
+        <section id="settingsPanel" class="settings-panel" hidden>
+          <div class="subsection-head">
+            <div>
+              <p class="section-label">Connection</p>
+              <h3>连接设置</h3>
+            </div>
+          </div>
+          <p class="helper-text helper-text-tight">低频使用。默认会优先使用本地保存的 API 地址与 Token。</p>
+          <div class="field-grid field-grid-dense">
+            <label class="field">
+              <span class="field-label">API Base URL</span>
+              <input id="apiBase" placeholder="https://tts.example.com" />
+            </label>
+            <label class="field">
+              <span class="field-label">Bearer Token</span>
+              <input id="apiToken" placeholder="本地 dev 可留空" />
+            </label>
+          </div>
+          <div class="action-row action-row-tight">
+            <button id="saveSettings" class="secondary">保存并加载模型</button>
+          </div>
+        </section>
+      </article>
+
+      <article class="surface section-card section-card-compact output-card">
+        <div class="section-head section-head-compact">
+          <div>
+            <p class="section-label">Output</p>
+            <h2>合成结果</h2>
+          </div>
+        </div>
+        <div class="audio-shell audio-shell-compact">
+          <audio id="audioPlayer" controls></audio>
+        </div>
+        <a id="downloadLink" class="download-link" download="tts_audio">下载音频</a>
+      </article>
+    </section>
+
+    <section id="pageReferences" class="page" data-page="references" hidden>
+      <article class="surface section-card section-card-compact">
+        <div class="section-head section-head-compact">
+          <div>
+            <p class="section-label">Workspace</p>
+            <h2>参考音频工作台</h2>
+          </div>
+        </div>
+        <p class="helper-text helper-text-tight">这里只管理自己上传的素材。只有主动设为当前参考音频，它才会进入真正的合成流程。</p>
+        <div class="summary-strip summary-strip-compact">
+          <div class="summary-chip">
+            <span class="summary-title">当前用于合成</span>
+            <span id="workspaceReferenceSummary" class="summary-value">未选择</span>
+          </div>
+          <div class="summary-chip">
+            <span class="summary-title">当前模型</span>
+            <span id="workspaceVoiceSummary" class="summary-value">未加载</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="surface section-card section-card-compact workspace-card">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Record & Edit</p>
+            <h2>上传与当前素材</h2>
+          </div>
+        </div>
+        <div class="subsection">
+          <div>
+            <p class="section-label">Upload</p>
+            <h3>上传新的参考音频</h3>
+          </div>
+          <p class="helper-text helper-text-tight">建议 5 到 10 秒、安静环境、连续说话，并填写录音里对应的原文。</p>
+          <label class="field">
+            <span class="field-label">参考文本</span>
+            <textarea id="promptText" rows="3" placeholder="输入你录音里说的原文，例如：你好，很高兴认识你。"></textarea>
+          </label>
+          <div class="field-grid field-grid-dense">
+            <label class="field">
+              <span class="field-label">参考文本语言</span>
+              <select id="recordPromptLang">
+                <option value="zh">中文 zh</option>
+                <option value="en">英文 en</option>
+                <option value="ja">日文 ja</option>
+                <option value="ko">韩文 ko</option>
+              </select>
+            </label>
+          </div>
+          <div class="action-row triple action-row-tight">
+            <button id="startRec" class="secondary">开始录音</button>
+            <button id="stopRec" class="secondary" disabled>停止录音</button>
+            <button id="uploadRec" class="primary" disabled>上传参考音频</button>
+          </div>
+          <div class="audio-shell audio-shell-compact">
+            <audio id="recordPreview" controls></audio>
+          </div>
+          <p id="uploadStatus" class="status-line"></p>
+        </div>
+
+        <div id="uploadedRefDivider" class="section-divider"></div>
+
+        <section id="uploadedRefEditor" class="subsection" hidden>
+          <div class="subsection-head">
+            <div>
+              <p class="section-label">Detail</p>
+              <h3>当前选中素材</h3>
+            </div>
+          </div>
+          <p id="uploadedRefMeta" class="helper-text helper-text-tight"></p>
+          <div class="field-grid field-grid-dense">
+            <label class="field">
+              <span class="field-label">录音名称</span>
+              <input id="uploadedRefName" placeholder="例如：我的普通话参考音" />
+            </label>
+            <label class="field">
+              <span class="field-label">参考文本语言</span>
+              <select id="uploadedRefPromptLang">
+                <option value="zh">中文 zh</option>
+                <option value="en">英文 en</option>
+                <option value="ja">日文 ja</option>
+                <option value="ko">韩文 ko</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span class="field-label">参考文本</span>
+            <textarea id="uploadedRefPromptText" rows="4" placeholder="输入这段录音里说的原文"></textarea>
+          </label>
+          <div class="audio-shell audio-shell-compact">
+            <audio id="uploadedRefPlayer" controls></audio>
+          </div>
+          <div class="action-row stacked-mobile action-row-tight">
+            <button id="useUploadedRef" class="primary">设为当前参考音频</button>
+            <button id="saveUploadedRef" class="secondary">保存修改</button>
+            <button id="deleteUploadedRef" class="danger">删除</button>
+          </div>
+        </section>
+      </article>
+
+      <article class="surface section-card section-card-compact">
+        <div class="section-head section-head-compact">
+          <div>
+            <p class="section-label">Library</p>
+            <h2>我的参考音频</h2>
+          </div>
+          <span id="uploadedRefCount" class="glass-pill soft">0 条</span>
+        </div>
+        <div id="uploadedRefEmpty" class="empty-state"></div>
+        <div id="uploadedRefList" class="asset-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <nav class="tabbar surface">
+    <button id="tabSynth" class="tab-button is-active" data-page-target="synth" type="button">
+      <span class="tab-icon">◉</span>
+      <span class="tab-label">合成</span>
+    </button>
+    <button id="tabReferences" class="tab-button" data-page-target="references" type="button">
+      <span class="tab-icon">◎</span>
+      <span class="tab-label">参考音频</span>
+    </button>
+  </nav>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

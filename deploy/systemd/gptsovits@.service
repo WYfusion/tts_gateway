@@ -1,0 +1,15 @@
+[Unit]
+Description=GPT-SoVITS API instance %i
+After=network.target
+
+[Service]
+Type=simple
+User=gptsovits
+WorkingDirectory=/srv/gpt-sovits/repo
+EnvironmentFile=/srv/gpt-sovits/systemd/%i.env
+ExecStart=/opt/conda/envs/GPTSoVits/bin/python api_v2.py -a 127.0.0.1 -p ${PORT} -c ${CONFIG}
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

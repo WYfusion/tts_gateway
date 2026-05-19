@@ -1,0 +1,9 @@
+{
+  "name": "Multi TTS Demo",
+  "short_name": "TTS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#315efb",
+  "icons": []
+}
